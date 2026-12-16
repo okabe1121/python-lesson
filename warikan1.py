@@ -8,13 +8,16 @@ f = ("",20,"")
 wari = 0
 
 def text():
-    bo1 = int(box1.get())
-    bo2 = int(box2.get())
-    wari = math.ceil(bo1 / bo2)
-    moji["text"] = f"1人当たり{wari}円です"
-    moji["font"] = font=f
-
-    print(bo2)
+    try:
+        price = int(box1.get())
+        count = int(box2.get())
+        wari = math.ceil(price / count)
+        moji["text"] = f"1人当たり{wari}円です"
+        moji["font"] = font=f
+        moji2 = tk.Label(text=f"余りは{(wari*count)-price}円です",font=f)
+        moji2.place(x=50,y=200)
+    except ValueError:
+        print("金額か人数が正しくありません")
 
 label1 = tk.Label(text="金額",font=f)
 label2 = tk.Label(text="人数",font=f)
