@@ -1,0 +1,9 @@
+#郵便番号のAPIを使ってみよう
+
+import requests
+
+res = requests.get("https://geoapi.heartrails.com/api/json?method=searchByPostal&postal=1440054")
+print(res) #200は正常の意味
+#get関数の戻り値はレスポンス型
+#いろんな関数で変数を持っている
+print(res.json())
