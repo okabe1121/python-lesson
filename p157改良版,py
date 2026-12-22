@@ -1,0 +1,27 @@
+#郵便番号のAPIを使ってみよう
+
+import requests
+
+#「郵便番号をハイフンなしで入力」と表示して待機
+#ユーザーの入力した郵便番号の該当住所を出力
+
+box = input("郵便番号をハイフンなしで入力")
+res = requests.get(f"https://geoapi.heartrails.com/api/json?method=searchByPostal&postal={box}") #郵便番号のＵＲＬ
+
+print(res) #200は正常の意味
+#get関数の戻り値はレスポンス型
+#いろんな関数で変数を持っている 
+try:
+    print(res.json()["response"]["location"][0]["prefecture"])
+    print(res.json()["response"]["location"][0]["city"])
+    print(res.json()["response"]["location"][0]["town"])
+except requests.exceptions.ConnectionError as e:
+    print("ネット未接続のため検索できません")
+except KeyError:
+    print("そんな住所は存在しません")
+
+
+
+
+
+      
