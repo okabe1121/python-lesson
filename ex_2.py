@@ -1,18 +1,15 @@
-"""
-station.txtを開き
-「池袋駅」をすべて「東池袋駅」に置き換え
-statino2.txtの名前で保存する
-"""
-#まず開く
-with open("file/station.txt",encoding="utf8") as fp:
-    #fpはファイル型
-    temp = fp.read()
-    #tempは文字列ということはreplaceが使える
-    #tamp2に池袋を東池袋に変えた文字列を代入
-temp2 = temp.replace("池袋","東池袋")
-print(temp2)
+#ファイルをコピーしてみよう
+import shutil
 
-#wモードでファイルを開き保存する
-with open("file/station2.txt","w",encoding="utf8") as fp:
-    fp.write(temp2)
+shutil.copy("1225/log2026.txt",
+            "1225/bk")
 
+#ファイル名が同じならフォルダまで指定でOK
+#shut11のcopy関数は同名のファイルがあったら
+#上書きされるのでエラーが出ません
+
+#1225直下のmemo.txtをbkフォルダに同名移動
+shutil.move("1225/memo.txt",
+            "1225/bk")
+#ファイル名が同じならフォルダまで指定でOK
+#同名ファイルは上書きされます

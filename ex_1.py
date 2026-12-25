@@ -1,20 +1,24 @@
-#文字列を置き換えるメソッド
-t1 = "pyhton"
-#pをjに置き換えてみる
-t1_new = t1.replace("p","j")
-print(t1_new)
+#ファイルやフォルダがあるか調べる
+#あればTrue,なければFalse
+import os
+print(os.path.exists("file"))
+# ↑mypython直下にfileフォルダがあるかどうか
 
-#全角文字列の置き換え
-t2 = "田中誠"
-#田中を佐々木に置き換える
-t2_new = t2.replace("田中","佐々木")
-print(t2_new)
+#1224フォルダにp227.pyがあるかどうか
+print(os.path.exists("1224/p227.py"))
 
-#複数該当箇所があった時
-t3 = "tanaka"
-#aをeに置き換える
-t3_new = t3.replace("a","e")
-#第3引数を省略すると全部書き換え
-t3_new2 = t3.replace("a","e",2)
-#第3引数で先頭から何個書き換えるか指定
-print(t3_new,t3_new2)
+# 1225フォルダ内のdemo.txtがあれば削除する
+# なければ「ファイルがありません」と表示
+if os.path.exists("1225/demo.txt"):
+    os.remove("1225/demo.txt")
+else:
+    print("ファイルがありません")
+
+#1225内のlog.txtをlog2026.txtに変更する
+if os.path.exists("1225/log.txt"):
+    try:
+        os.rename("1225/log.txt","1225/log2026.txt")
+    except FileExistsError:
+        print("同盟のファイルがあるので変更できません")
+else:
+    print("ファイルがありません")
